@@ -6,7 +6,7 @@
   "main": "out/main/index.js",
   "scripts": {
     "dev": "electron-vite dev",
-    "build": "electron-vite build && electron-builder --win",
+    "build": "electron-vite build && electron-builder --win --publish never",
     "compile": "electron-vite build",
     "start": "electron ."
   },
