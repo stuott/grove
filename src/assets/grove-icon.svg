@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img">
+  <title>Grove</title>
+  <desc>Grove app icon — layered plant mark on a dark bark-brown rounded tile</desc>
+  <rect width="256" height="256" rx="56" fill="#2C2318" />
+  <line x1="128" y1="206" x2="128" y2="106" stroke="#D4E6D5" stroke-width="7" stroke-linecap="round" />
+  <path d="M128 138 C128 138 76 120 66 82 C92 70 128 94 128 138Z" fill="#3D5A3E" />
+  <path d="M128 116 C128 116 176 100 184 64 C160 54 128 78 128 116Z" fill="#6B8F6C" />
+  <path d="M128 98 C128 98 96 86 90 62 C108 54 128 70 128 98Z" fill="#9AB89B" />
+  <path d="M78 210 Q128 196 178 210" fill="none" stroke="#3D5A3E" stroke-width="14" stroke-linecap="round" />
+</svg>

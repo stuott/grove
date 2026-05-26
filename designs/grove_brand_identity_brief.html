@@ -1,0 +1,838 @@
+<style>
+  @import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap");
+
+  :root {
+    --grove-bark: #2c2318;
+    --grove-moss: #3d5a3e;
+    --grove-sage: #6b8f6c;
+    --grove-fern: #9ab89b;
+    --grove-mist: #d4e6d5;
+    --grove-cream: #f5f0e8;
+    --grove-stone: #8c7b6b;
+    --grove-amber: #c4882a;
+    --grove-warm-white: #fdfaf5;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  .brief {
+    font-family: "DM Sans", sans-serif;
+    color: var(--grove-bark);
+    background: transparent;
+    padding: 2rem 0;
+  }
+
+  .section {
+    margin-bottom: 3rem;
+  }
+
+  .label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--grove-stone);
+    margin-bottom: 0.5rem;
+  }
+
+  .section-title {
+    font-family: "Playfair Display", serif;
+    font-size: 28px;
+    font-weight: 400;
+    color: var(--grove-bark);
+    margin-bottom: 1.5rem;
+    line-height: 1.2;
+  }
+
+  .divider {
+    height: 1px;
+    background: var(--grove-fern);
+    opacity: 0.3;
+    margin-bottom: 2rem;
+  }
+
+  /* Logo area */
+  .logo-showcase {
+    background: var(--grove-cream);
+    border-radius: 16px;
+    padding: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .logo-primary {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .logo-mark {
+    width: 48px;
+    height: 48px;
+  }
+  .logo-wordmark {
+    font-family: "Playfair Display", serif;
+    font-size: 36px;
+    font-weight: 400;
+    color: var(--grove-bark);
+    letter-spacing: -0.02em;
+  }
+  .logo-tagline {
+    font-size: 12px;
+    color: var(--grove-stone);
+    font-weight: 300;
+    letter-spacing: 0.06em;
+    margin-top: 2px;
+  }
+
+  .logo-inverted {
+    background: var(--grove-bark);
+    border-radius: 12px;
+    padding: 1.5rem 2rem;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .logo-wordmark-light {
+    font-family: "Playfair Display", serif;
+    font-size: 28px;
+    font-weight: 400;
+    color: var(--grove-cream);
+    letter-spacing: -0.02em;
+  }
+
+  /* Color palette */
+  .palette {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+    gap: 12px;
+  }
+
+  .swatch-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .swatch {
+    height: 64px;
+    border-radius: 10px;
+  }
+  .swatch-name {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--grove-bark);
+  }
+  .swatch-hex {
+    font-size: 11px;
+    color: var(--grove-stone);
+    font-family: "DM Sans", monospace;
+  }
+
+  /* Typography */
+  .type-specimens {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .type-row {
+    background: var(--grove-stone);
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .type-sample {
+    flex: 1;
+  }
+  .type-meta {
+    font-size: 11px;
+    color: var(--grove-stone);
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  /* Component preview */
+  .components {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .component-card {
+    background: var(--grove-warm-white);
+    border: 1px solid rgba(61, 90, 62, 0.15);
+    border-radius: 14px;
+    padding: 1.25rem;
+  }
+
+  .card-label {
+    font-size: 11px;
+    color: var(--grove-stone);
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  /* Mock account card */
+  .mock-account {
+    background: var(--grove-bark);
+    border-radius: 12px;
+    padding: 1.25rem;
+    color: var(--grove-cream);
+  }
+  .mock-account-label {
+    font-size: 11px;
+    opacity: 0.5;
+    margin-bottom: 4px;
+  }
+  .mock-account-value {
+    font-family: "Playfair Display", serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--grove-cream);
+  }
+  .mock-account-change {
+    font-size: 12px;
+    color: var(--grove-fern);
+    margin-top: 4px;
+  }
+
+  /* Mock nav */
+  .mock-nav {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .mock-nav-item {
+    font-size: 13px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: 1px solid rgba(61, 90, 62, 0.2);
+    color: var(--grove-stone);
+    cursor: pointer;
+  }
+  .mock-nav-item.active {
+    background: var(--grove-moss);
+    color: var(--grove-cream);
+    border-color: var(--grove-moss);
+  }
+
+  /* Mock chart */
+  .mock-chart-bar-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .mock-chart-label {
+    font-size: 12px;
+    color: var(--grove-stone);
+    width: 48px;
+  }
+  .mock-chart-bar-track {
+    flex: 1;
+    height: 8px;
+    background: var(--grove-mist);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .mock-chart-bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    background: var(--grove-moss);
+  }
+  .mock-chart-val {
+    font-size: 12px;
+    color: var(--grove-bark);
+    font-weight: 500;
+    width: 36px;
+    text-align: right;
+  }
+
+  /* Mock goal */
+  .mock-goal-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--grove-bark);
+    margin-bottom: 4px;
+  }
+  .mock-goal-sub {
+    font-size: 12px;
+    color: var(--grove-stone);
+    margin-bottom: 12px;
+  }
+  .mock-goal-track {
+    height: 6px;
+    background: var(--grove-mist);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 8px;
+  }
+  .mock-goal-fill {
+    height: 100%;
+    width: 62%;
+    background: linear-gradient(90deg, var(--grove-sage), var(--grove-moss));
+    border-radius: 3px;
+  }
+  .mock-goal-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--grove-stone);
+  }
+
+  /* Personality */
+  .traits {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  .trait {
+    background: var(--grove-cream);
+    border-radius: 12px;
+    padding: 1.25rem;
+  }
+  .trait-icon {
+    font-size: 22px;
+    margin-bottom: 8px;
+  }
+  .trait-name {
+    font-family: "Playfair Display", serif;
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--grove-bark);
+    margin-bottom: 4px;
+  }
+  .trait-desc {
+    font-size: 12px;
+    color: var(--grove-stone);
+    line-height: 1.5;
+  }
+
+  /* Motion section */
+  .motion-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .motion-card {
+    background: var(--grove-cream);
+    border-radius: 12px;
+    padding: 1.25rem;
+  }
+  .motion-card h4 {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--grove-bark);
+    margin-bottom: 6px;
+  }
+  .motion-card p {
+    font-size: 12px;
+    color: var(--grove-stone);
+    line-height: 1.6;
+  }
+
+  /* Handoff section */
+  .handoff-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .handoff-item {
+    background: var(--grove-cream);
+    border-radius: 12px;
+    padding: 1.25rem;
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+  .handoff-num {
+    font-family: "Playfair Display", serif;
+    font-size: 24px;
+    color: var(--grove-fern);
+    min-width: 32px;
+  }
+  .handoff-content h4 {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--grove-bark);
+    margin-bottom: 4px;
+  }
+  .handoff-content p {
+    font-size: 12px;
+    color: var(--grove-stone);
+    line-height: 1.6;
+  }
+  .handoff-content code {
+    font-size: 11px;
+    background: rgba(61, 90, 62, 0.1);
+    padding: 1px 6px;
+    border-radius: 4px;
+    color: var(--grove-moss);
+    font-family: monospace;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .brief {
+      color: var(--grove-cream);
+    }
+    .logo-showcase {
+      background: #1e1a14;
+    }
+    .logo-wordmark {
+      color: var(--grove-cream);
+    }
+    .section-title {
+      color: var(--grove-cream);
+    }
+    .swatch-name {
+      color: var(--grove-cream);
+    }
+    .type-row {
+      background: #1e1a14;
+    }
+    .component-card {
+      background: #1a1a16;
+      border-color: rgba(154, 184, 155, 0.12);
+    }
+    .card-label {
+      color: var(--grove-fern);
+    }
+    .mock-account {
+      background: #111;
+    }
+    .mock-nav-item {
+      color: var(--grove-fern);
+      border-color: rgba(154, 184, 155, 0.2);
+    }
+    .trait {
+      background: #1e1a14;
+    }
+    .trait-name {
+      color: var(--grove-cream);
+    }
+    .motion-card {
+      background: #1e1a14;
+    }
+    .motion-card h4 {
+      color: var(--grove-cream);
+    }
+    .handoff-item {
+      background: #1e1a14;
+    }
+    .handoff-content h4 {
+      color: var(--grove-cream);
+    }
+    .mock-goal-title {
+      color: var(--grove-cream);
+    }
+  }
+</style>
+
+<div class="brief">
+  <!-- Header -->
+  <div class="section">
+    <div class="label">Brand Identity Brief</div>
+    <div class="section-title">Grove — Visual Identity System</div>
+    <div class="divider"></div>
+  </div>
+
+  <!-- Logo -->
+  <div class="section">
+    <div class="label">Logomark & Wordmark</div>
+    <div class="logo-showcase">
+      <div>
+        <div class="logo-primary">
+          <svg
+            class="logo-mark"
+            viewBox="0 0 48 48"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <circle cx="24" cy="24" r="23" fill="#3D5A3E" opacity="0.12" />
+            <path
+              d="M24 38V22"
+              stroke="#3D5A3E"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+            <path
+              d="M24 22C24 22 16 18 14 12C18 10 24 14 24 22Z"
+              fill="#3D5A3E"
+            />
+            <path
+              d="M24 28C24 28 32 24 34 18C30 16 24 20 24 28Z"
+              fill="#6B8F6C"
+            />
+            <path
+              d="M24 34C24 34 18 31 17 26C20 24 24 27 24 34Z"
+              fill="#9AB89B"
+            />
+          </svg>
+          <div>
+            <div class="logo-wordmark">Grove</div>
+            <div class="logo-tagline">your financial foundation</div>
+          </div>
+        </div>
+      </div>
+      <div class="logo-inverted">
+        <svg width="36" height="36" viewBox="0 0 48 48" fill="none">
+          <path
+            d="M24 38V22"
+            stroke="#D4E6D5"
+            stroke-width="2"
+            stroke-linecap="round"
+          />
+          <path
+            d="M24 22C24 22 16 18 14 12C18 10 24 14 24 22Z"
+            fill="#D4E6D5"
+          />
+          <path
+            d="M24 28C24 28 32 24 34 18C30 16 24 20 24 28Z"
+            fill="#9AB89B"
+          />
+          <path
+            d="M24 34C24 34 18 31 17 26C20 24 24 27 24 34Z"
+            fill="#6B8F6C"
+          />
+        </svg>
+        <div class="logo-wordmark-light">Grove</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Color Palette -->
+  <div class="section">
+    <div class="label">Color Palette</div>
+    <div class="palette">
+      <div class="swatch-group">
+        <div class="swatch" style="background: #2c2318"></div>
+        <div class="swatch-name">Bark</div>
+        <div class="swatch-hex">#2C2318</div>
+      </div>
+      <div class="swatch-group">
+        <div class="swatch" style="background: #3d5a3e"></div>
+        <div class="swatch-name">Moss</div>
+        <div class="swatch-hex">#3D5A3E</div>
+      </div>
+      <div class="swatch-group">
+        <div class="swatch" style="background: #6b8f6c"></div>
+        <div class="swatch-name">Sage</div>
+        <div class="swatch-hex">#6B8F6C</div>
+      </div>
+      <div class="swatch-group">
+        <div class="swatch" style="background: #9ab89b"></div>
+        <div class="swatch-name">Fern</div>
+        <div class="swatch-hex">#9AB89B</div>
+      </div>
+      <div class="swatch-group">
+        <div class="swatch" style="background: #d4e6d5"></div>
+        <div class="swatch-name">Mist</div>
+        <div class="swatch-hex">#D4E6D5</div>
+      </div>
+      <div class="swatch-group">
+        <div class="swatch" style="background: #f5f0e8"></div>
+        <div class="swatch-name">Cream</div>
+        <div class="swatch-hex">#F5F0E8</div>
+      </div>
+      <div class="swatch-group">
+        <div class="swatch" style="background: #c4882a"></div>
+        <div class="swatch-name">Amber</div>
+        <div class="swatch-hex">#C4882A</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Typography -->
+  <div class="section">
+    <div class="label">Typography</div>
+    <div class="type-specimens">
+      <div class="type-row">
+        <div class="type-sample">
+          <span
+            style="
+              font-family: &quot;Playfair Display&quot;, serif;
+              font-size: 32px;
+              font-weight: 400;
+              color: var(--grove-stone);
+            "
+            >Your wealth, growing.</span
+          >
+        </div>
+        <div class="type-meta">
+          Playfair Display 400<br />Display / Headlines
+        </div>
+      </div>
+      <div class="type-row">
+        <div class="type-sample">
+          <span
+            style="
+              font-family: &quot;DM Sans&quot;, sans-serif;
+              font-size: 18px;
+              font-weight: 500;
+              color: var(--grove-stone);
+            "
+            >Net worth this month</span
+          >
+        </div>
+        <div class="type-meta">DM Sans 500<br />Section headers</div>
+      </div>
+      <div class="type-row">
+        <div class="type-sample">
+          <span
+            style="
+              font-family: &quot;DM Sans&quot;, sans-serif;
+              font-size: 14px;
+              font-weight: 300;
+              color: var(--grove-stone);
+            "
+            >Track accounts, debts, and the future in one calm place.</span
+          >
+        </div>
+        <div class="type-meta">DM Sans 300<br />Body / captions</div>
+      </div>
+      <div class="type-row">
+        <div class="type-sample">
+          <span
+            style="
+              font-family: &quot;Playfair Display&quot;, serif;
+              font-size: 28px;
+              font-weight: 400;
+              color: var(--grove-moss);
+              letter-spacing: -0.01em;
+            "
+            >$142,840</span
+          >
+        </div>
+        <div class="type-meta">Playfair Display 400<br />Financial figures</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- UI Component Previews -->
+  <div class="section">
+    <div class="label">Component Language</div>
+    <div class="components">
+      <!-- Account card -->
+      <div class="component-card">
+        <div class="card-label">Account card</div>
+        <div class="mock-account">
+          <div class="mock-account-label">Checking account</div>
+          <div class="mock-account-value">$24,310</div>
+          <div class="mock-account-change">↑ $840 this month</div>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <div class="component-card">
+        <div class="card-label">Navigation</div>
+        <div class="mock-nav">
+          <div class="mock-nav-item active">Overview</div>
+          <div class="mock-nav-item">Accounts</div>
+          <div class="mock-nav-item">Debts</div>
+          <div class="mock-nav-item">Forecast</div>
+        </div>
+      </div>
+
+      <!-- Spending chart -->
+      <div class="component-card">
+        <div class="card-label">Spending breakdown</div>
+        <div>
+          <div class="mock-chart-bar-row">
+            <div class="mock-chart-label">Housing</div>
+            <div class="mock-chart-bar-track">
+              <div class="mock-chart-bar-fill" style="width: 85%"></div>
+            </div>
+            <div class="mock-chart-val">$2,100</div>
+          </div>
+          <div class="mock-chart-bar-row">
+            <div class="mock-chart-label">Food</div>
+            <div class="mock-chart-bar-track">
+              <div
+                class="mock-chart-bar-fill"
+                style="width: 45%; background: var(--grove-sage)"
+              ></div>
+            </div>
+            <div class="mock-chart-val">$620</div>
+          </div>
+          <div class="mock-chart-bar-row">
+            <div class="mock-chart-label">Transport</div>
+            <div class="mock-chart-bar-track">
+              <div
+                class="mock-chart-bar-fill"
+                style="width: 22%; background: var(--grove-fern)"
+              ></div>
+            </div>
+            <div class="mock-chart-val">$310</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Goal card -->
+      <div class="component-card">
+        <div class="card-label">Savings goal</div>
+        <div class="mock-goal-title">Emergency fund</div>
+        <div class="mock-goal-sub">Target · $18,000</div>
+        <div class="mock-goal-track"><div class="mock-goal-fill"></div></div>
+        <div class="mock-goal-row">
+          <span>$11,160 saved</span>
+          <span>62%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Brand Personality -->
+  <div class="section">
+    <div class="label">Brand Personality</div>
+    <div class="traits">
+      <div class="trait">
+        <div class="trait-icon">🌱</div>
+        <div class="trait-name">Rooted</div>
+        <div class="trait-desc">
+          Grounded in the present — honest about where you stand, never
+          alarming.
+        </div>
+      </div>
+      <div class="trait">
+        <div class="trait-icon">🌿</div>
+        <div class="trait-name">Growing</div>
+        <div class="trait-desc">
+          Everything compounds. The UI reflects forward motion, not just status.
+        </div>
+      </div>
+      <div class="trait">
+        <div class="trait-icon">☀️</div>
+        <div class="trait-name">Warm</div>
+        <div class="trait-desc">
+          Finance without the cold palette. Earthy tones, serif type, quiet
+          confidence.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Motion principles -->
+  <div class="section">
+    <div class="label">Motion & Interaction</div>
+    <div class="motion-grid">
+      <div class="motion-card">
+        <h4>Ease in, ease out</h4>
+        <p>
+          All transitions use ease-in-out at 240–360ms. Nothing snaps. Numbers
+          count up on first load.
+        </p>
+      </div>
+      <div class="motion-card">
+        <h4>Grow, don't flash</h4>
+        <p>
+          Progress bars and charts grow from left. Net worth changes animate
+          upward or downward gently.
+        </p>
+      </div>
+      <div class="motion-card">
+        <h4>Subtle state changes</h4>
+        <p>
+          Hover states use opacity shifts (0.85), not color changes. Active
+          states use a 2px moss underline.
+        </p>
+      </div>
+      <div class="motion-card">
+        <h4>No celebration theater</h4>
+        <p>
+          Reaching a goal shows a quiet amber glow, not confetti. Grove stays
+          calm in both good and bad news.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Claude Code handoff -->
+  <div class="section">
+    <div class="label">Claude Code Handoff Instructions</div>
+    <div class="handoff-grid">
+      <div class="handoff-item">
+        <div class="handoff-num">01</div>
+        <div class="handoff-content">
+          <h4>Install the fonts</h4>
+          <p>
+            Import <code>Playfair Display</code> (400, 500) and
+            <code>DM Sans</code> (300, 400, 500) from Google Fonts. Playfair
+            handles all headlines, financial figures, and the wordmark. DM Sans
+            handles all UI text.
+          </p>
+        </div>
+      </div>
+      <div class="handoff-item">
+        <div class="handoff-num">02</div>
+        <div class="handoff-content">
+          <h4>Set CSS custom properties</h4>
+          <p>
+            Define the full palette as CSS variables: <code>--bark</code>
+            <code>--moss</code> <code>--sage</code> <code>--fern</code>
+            <code>--mist</code> <code>--cream</code> <code>--amber</code>. All
+            components reference these — no hardcoded hex.
+          </p>
+        </div>
+      </div>
+      <div class="handoff-item">
+        <div class="handoff-num">03</div>
+        <div class="handoff-content">
+          <h4>Restyle the dashboard shell</h4>
+          <p>
+            Background to <code>--cream</code>. Sidebar (if present) to
+            <code>--bark</code>. Primary action buttons to <code>--moss</code>.
+            All card backgrounds to white with a 1px <code>--mist</code> border
+            and 14px radius.
+          </p>
+        </div>
+      </div>
+      <div class="handoff-item">
+        <div class="handoff-num">04</div>
+        <div class="handoff-content">
+          <h4>Apply the number treatment</h4>
+          <p>
+            All financial figures (balances, totals, net worth) switch to
+            <code>Playfair Display</code>. Positive deltas in
+            <code>--sage</code>, negative in <code>--amber</code>. No red —
+            Grove avoids alarm.
+          </p>
+        </div>
+      </div>
+      <div class="handoff-item">
+        <div class="handoff-num">05</div>
+        <div class="handoff-content">
+          <h4>Add count-up animations</h4>
+          <p>
+            On page load, all monetary figures animate from 0 to their value
+            over 800ms using ease-out. Use a simple JS requestAnimationFrame
+            loop. Makes the data feel alive, not static.
+          </p>
+        </div>
+      </div>
+      <div class="handoff-item">
+        <div class="handoff-num">06</div>
+        <div class="handoff-content">
+          <h4>Restyle charts</h4>
+          <p>
+            Replace any blue/grey chart colors with the Grove ramp: primary bars
+            in <code>--moss</code>, secondary in <code>--sage</code>, tertiary
+            in <code>--fern</code>. Chart grid lines in <code>--mist</code>. No
+            chart borders.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
