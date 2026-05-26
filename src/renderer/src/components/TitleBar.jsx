@@ -1,3 +1,10 @@
+import {
+  faMinus,
+  faWindowMaximize,
+  faWindowRestore,
+  faXmark,
+} from "@fortawesome/free-solid-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useEffect, useState } from "react";
 
 export default function TitleBar() {
@@ -10,7 +17,7 @@ export default function TitleBar() {
 
   return (
     <div
-      className="flex items-center justify-end h-9 bg-chrome shrink-0 select-none"
+      className="flex items-center justify-end h-12 bg-chrome shrink-0 select-none"
       style={{ WebkitAppRegion: "drag" }}
     >
       <div
@@ -19,24 +26,26 @@ export default function TitleBar() {
       >
         <button
           onClick={() => window.windowControls.minimize()}
-          className="w-11 flex items-center justify-center text-bark opacity-50 hover:opacity-100 hover:bg-white/10 transition-all duration-150 text-sm"
+          className="p-3 text-bark opacity-50 hover:opacity-100 hover:bg-white/10 transition-all duration-150"
           title="Minimize"
         >
-          ─
+          <FontAwesomeIcon icon={faMinus} />
         </button>
         <button
           onClick={() => window.windowControls.maximize()}
-          className="w-11 flex items-center justify-center text-bark opacity-50 hover:opacity-100 hover:bg-white/10 transition-all duration-150 text-sm"
+          className="p-3 text-bark opacity-50 hover:opacity-100 hover:bg-white/10 transition-all duration-150"
           title={isMaximized ? "Restore" : "Maximize"}
         >
-          {isMaximized ? "❐" : "□"}
+          <FontAwesomeIcon
+            icon={isMaximized ? faWindowRestore : faWindowMaximize}
+          />
         </button>
         <button
           onClick={() => window.windowControls.close()}
-          className="w-11 flex items-center justify-center text-bark opacity-50 hover:opacity-100 hover:bg-amber/30 transition-all duration-150 text-base"
+          className="p-3 text-bark opacity-50 hover:opacity-100 hover:bg-rose-700/60 transition-all duration-150"
           title="Close"
         >
-          ×
+          <FontAwesomeIcon icon={faXmark} />
         </button>
       </div>
     </div>

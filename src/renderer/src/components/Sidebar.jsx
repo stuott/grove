@@ -9,7 +9,17 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { NavLink } from "react-router-dom";
-import logo from "../assets/logo.svg";
+
+function Logo({ className }) {
+  return (
+    <svg viewBox="12 8 24 32" xmlns="http://www.w3.org/2000/svg" className={className}>
+      <path d="M24 38 V22" stroke="#D4E6D5" strokeWidth="2" strokeLinecap="round" />
+      <path d="M24 22 C24 22 16 18 14 12C18 10 24 14 24 22Z" fill="#D4E6D5" />
+      <path d="M24 28 C24 28 32 24 34 18C30 16 24 20 24 28Z" fill="#9AB89B" />
+      <path d="M24 34 C24 34 18 31 17 26C20 24 24 27 24 34Z" fill="#6B8F6C" />
+    </svg>
+  )
+}
 
 const links = [
   { to: "/", label: "Dashboard", icon: faGauge },
@@ -26,7 +36,7 @@ export default function Sidebar() {
     <nav className="w-48 bg-chrome flex flex-col shrink-0">
       {/* Brand */}
       <div className="flex items-end gap-1 px-6 pb-5">
-        <img src={logo} className="w-8 h-8" />
+        <Logo className="w-8 h-8" />
         <span className="text-bark text-3xl leading-none tracking-tight">
           Grove
         </span>
